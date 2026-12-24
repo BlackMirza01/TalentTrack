@@ -28,3 +28,7 @@ PYTHONPATH=backend pytest -q
 ## Stack
 
 SQLite + FastAPI + SQLAlchemy 2. React/Vite frontend. Matching is skill overlap + experience + bag-of-words cosine (no vector DB).
+
+## About the code
+
+This project was made with AI assistance. All fixing and code review was done by me ([BlackMirza01](https://github.com/BlackMirza01)).
