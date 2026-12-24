@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/*.db
+uploads/*
+!uploads/.gitkeep
+outbox/*
+!outbox/.gitkeep
+frontend/node_modules/
+frontend/dist/
+.env
