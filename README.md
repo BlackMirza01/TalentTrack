@@ -4,6 +4,38 @@ Small ATS for Demo Talent srl — jobs, CV parse (mocked), hybrid ranking with e
 
 AI suggests ranks. Humans move stages. Nothing auto-rejects.
 
+## What was fixed and improved
+
+After the first version, the project went through a round of review, fixes and testing. The commit history shows each step.
+
+**Privacy**
+
+- Consent is recorded only when a candidate gives it, not when a recruiter uploads a CV.
+- A public application can no longer overwrite an existing candidate profile.
+- Erasing a candidate also deletes their stored CV files and AI log text.
+
+**Security**
+
+- The app refuses to start without a strong secret key. Keys and demo passwords come from `.env` instead of the source code.
+- Login attempts are limited to 5 failures per 15 minutes for each address and email.
+- CV uploads are limited by type and size, and public applications are rate limited.
+- Email headers can no longer be injected through form fields.
+
+**Correctness**
+
+- Two people booking the same interview slot at once now get a clear "already booked" response instead of a server error.
+
+**Setup and packages**
+
+- The demo password in `.env` is now used, and `run.sh` works on Windows (Git Bash).
+- React Router and Vite were updated to clear known vulnerabilities. One Pillow advisory (CVE-2026-137940) has no fixed release yet; this app does not use the affected `ImageMath` feature.
+
+**Testing**
+
+- 24 automated backend tests pass, including new ones for these fixes.
+- The app was started from a clean copy, then checked for page loading, login, rejected wrong passwords and API responses.
+- GitHub Actions runs linting, tests, dependency audits and a secret scan on every push.
+
 ## Run
 
 ```bash
@@ -40,7 +72,7 @@ SQLite + FastAPI + SQLAlchemy 2. React/Vite frontend. Matching is skill overlap 
 
 ```bash
 make install   # Python dev tools and frontend dependencies
-make check     # ruff, tests, bandit, pip-audit, frontend lint and build
+make check     # ruff, tests, bandit, pip-audit, frontend build
 ```
 
 CI runs the same checks on every push and pull request, plus a secret scan with gitleaks. To run the linters before each commit: `pip install pre-commit && pre-commit install`.
