@@ -1,3 +1,4 @@
+import os
 import sys
 from pathlib import Path
 
@@ -9,6 +10,7 @@ from sqlalchemy.pool import StaticPool
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "backend"))
+os.environ.setdefault("TALENT_SECRET_KEY", "test-only-key-0123456789abcdef0123456789")
 
 from app.database import Base, get_db  # noqa: E402
 from app.main import app  # noqa: E402
@@ -34,10 +36,9 @@ def client(tmp_path, monkeypatch):
     monkeypatch.setattr("app.config.OUTBOX_DIR", outbox)
     monkeypatch.setattr("app.config.UPLOADS_DIR", uploads)
     monkeypatch.setattr("app.services.email_outbox.OUTBOX_DIR", outbox)
-    monkeypatch.setattr("app.routers.candidates.UPLOADS_DIR", uploads)
 
     db = TestingSession()
-    seed_all(db)
+    seed_all(db, demo_password="password123")
     db.close()
 
     def _override():

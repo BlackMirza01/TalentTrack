@@ -1,4 +1,3 @@
-from pathlib import Path
 
 from app.services.cv_parse import parse_cv_text
 from app.services.matching import score_candidate
