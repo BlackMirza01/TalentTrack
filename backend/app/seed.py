@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import os
+import secrets
 from datetime import datetime, timedelta
 
 from sqlalchemy.orm import Session
@@ -137,28 +139,31 @@ def _cv_blob(name: str, email: str, skills: list[str], years: float, pool: str) 
     )
 
 
-def seed_all(db: Session) -> None:
+def seed_all(db: Session, demo_password: str | None = None) -> None:
     settings = get_settings()
     if db.query(User).filter(User.email == "recruiter@talent.local").first():
         return  # already seeded
+
+    demo_password = demo_password or os.environ.get("TALENT_DEMO_PASSWORD") or secrets.token_urlsafe(12)
+    pw_hash = hash_password(demo_password)
 
     users = [
         User(
             email="recruiter@talent.local",
             full_name="Rita Recruiter",
-            hashed_password=hash_password("password123"),
+            hashed_password=pw_hash,
             role=Role.recruiter,
         ),
         User(
             email="hm@talent.local",
             full_name="Hugo Manager",
-            hashed_password=hash_password("password123"),
+            hashed_password=pw_hash,
             role=Role.hiring_manager,
         ),
         User(
             email="admin@talent.local",
             full_name="Ada Admin",
-            hashed_password=hash_password("password123"),
+            hashed_password=pw_hash,
             role=Role.admin,
         ),
     ]

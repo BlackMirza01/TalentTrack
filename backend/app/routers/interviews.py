@@ -4,6 +4,7 @@ import secrets
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, joinedload
 
 from ..auth import create_booking_token, decode_token, get_current_user, require_roles
@@ -167,7 +168,12 @@ def book_slot(
     )
     slot.is_booked = True
     db.add(booking)
-    db.flush()
+    try:
+        db.flush()
+    except IntegrityError:
+        # Another request took the slot between our check and the insert.
+        db.rollback()
+        raise HTTPException(409, "This slot is already booked") from None
 
     ics = build_ics(
         uid=f"interview-{slot.id}-{booking.id}@talenttrack.local",

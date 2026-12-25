@@ -2,16 +2,24 @@
 
 from __future__ import annotations
 
+import re
 from datetime import datetime
 from pathlib import Path
 
 from ..config import OUTBOX_DIR, get_settings
 
 
+def _header(value: str) -> str:
+    """Collapse line breaks so a value cannot inject extra headers."""
+    return re.sub(r"[\r\n]+", " ", value).strip()
+
+
 def write_email(*, to: str, subject: str, body: str, attachment_name: str | None = None, attachment: str | None = None) -> Path:
     OUTBOX_DIR.mkdir(parents=True, exist_ok=True)
     stamp = datetime.utcnow().strftime("%Y%m%dT%H%M%S%f")
-    safe_to = to.replace("@", "_at_").replace("/", "_")
+    to = _header(to)
+    subject = _header(subject)
+    safe_to = re.sub(r"[^A-Za-z0-9._-]", "_", to.replace("@", "_at_"))
     path = OUTBOX_DIR / f"{stamp}_{safe_to}.eml.txt"
     settings = get_settings()
     lines = [

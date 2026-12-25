@@ -3,7 +3,7 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session, joinedload
 
-from ..auth import get_current_user, require_roles
+from ..auth import require_roles
 from ..database import get_db
 from ..models import AIDecisionLog, Application, Job, Role, User
 from ..schemas import MatchResult

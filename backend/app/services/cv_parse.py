@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+import logging
 import re
 from pathlib import Path
+
+log = logging.getLogger(__name__)
 
 # Common tech / soft skills we sniff for in demo CVs
 KNOWN_SKILLS = [
@@ -83,8 +86,7 @@ def extract_text_from_file(path: Path) -> str:
                     chunks.append(page.extract_text() or "")
             return "\n".join(chunks).strip()
         except Exception:
-            # fall through to raw read — better than nothing for demos
-            pass
+            log.warning("could not read PDF %s, falling back to plain text", path.name, exc_info=True)
     if suffix in {".docx"}:
         try:
             from docx import Document
@@ -92,7 +94,7 @@ def extract_text_from_file(path: Path) -> str:
             doc = Document(str(path))
             return "\n".join(p.text for p in doc.paragraphs).strip()
         except Exception:
-            pass
+            log.warning("could not read DOCX %s, falling back to plain text", path.name, exc_info=True)
     # plaintext / unknown
     try:
         return path.read_text(encoding="utf-8", errors="ignore")

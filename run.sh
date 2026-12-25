@@ -13,6 +13,14 @@ pip install -q -r requirements.txt
 
 mkdir -p data outbox uploads
 
+if [[ ! -f .env ]]; then
+  {
+    printf 'TALENT_SECRET_KEY=%s\n' "$(python3 -c 'import secrets; print(secrets.token_urlsafe(48))')"
+    printf 'TALENT_DEMO_PASSWORD=%s\n' "$(python3 -c 'import secrets; print(secrets.token_urlsafe(12))')"
+    printf 'TALENT_SEED_DEMO_DATA=true\n'
+  } > .env
+fi
+
 export PYTHONPATH="$ROOT/backend:${PYTHONPATH:-}"
 
 # kill previous listeners if any (dev convenience)
@@ -39,5 +47,5 @@ trap cleanup EXIT
 
 echo "TalentTrack API http://127.0.0.1:8104"
 echo "TalentTrack UI  http://127.0.0.1:5204"
-echo "Login: recruiter@talent.local / password123"
+echo "Demo users: recruiter@, hm@, admin@talent.local — password is TALENT_DEMO_PASSWORD in .env"
 wait

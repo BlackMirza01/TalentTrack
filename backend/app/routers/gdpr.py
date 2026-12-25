@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session, joinedload
 from ..auth import require_roles
 from ..database import get_db
 from ..models import (
+    AIDecisionLog,
     Application,
     Candidate,
     InterviewBooking,
@@ -16,6 +17,7 @@ from ..models import (
     User,
 )
 from ..schemas import EraseResult, ExportPayload
+from ..services import cv_storage
 
 router = APIRouter(prefix="/api/gdpr", tags=["gdpr"])
 
@@ -128,6 +130,8 @@ def erase_candidate(
         for a in apps:
             a.cover_letter = ""
             a.match_explanation = "[erased]"
+        for entry in db.query(AIDecisionLog).filter(AIDecisionLog.application_id.in_(app_ids)).all():
+            entry.explanation = "[erased]"
 
     cand.full_name = "Erased Candidate"
     cand.email = f"erased-{cand.id}@erased.local"
@@ -142,6 +146,7 @@ def erase_candidate(
     cand.updated_at = datetime.utcnow()
 
     db.commit()
+    cv_storage.delete_all(candidate_id)
     return EraseResult(
         candidate_id=candidate_id,
         erased=True,

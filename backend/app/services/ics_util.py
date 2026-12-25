@@ -17,8 +17,7 @@ def build_ics(
     attendee: str | None = None,
 ) -> str:
     try:
-        from icalendar import Calendar, Event
-        from icalendar import vCalAddress, vText
+        from icalendar import Calendar, Event, vCalAddress, vText
 
         cal = Calendar()
         cal.add("prodid", "-//TalentTrack//Interview//EN")

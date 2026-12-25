@@ -35,7 +35,7 @@ def _cosine_tfidf(a: str, b: str) -> float:
 
     va = [tfidf(ca, t) for t in vocab]
     vb = [tfidf(cb, t) for t in vocab]
-    dot = sum(x * y for x, y in zip(va, vb))
+    dot = sum(x * y for x, y in zip(va, vb, strict=True))
     na = math.sqrt(sum(x * x for x in va))
     nb = math.sqrt(sum(y * y for y in vb))
     if na == 0 or nb == 0:

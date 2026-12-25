@@ -20,11 +20,12 @@ from .seed import seed_all
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     Base.metadata.create_all(bind=engine)
-    db = SessionLocal()
-    try:
-        seed_all(db)
-    finally:
-        db.close()
+    if get_settings().seed_demo_data:
+        db = SessionLocal()
+        try:
+            seed_all(db)
+        finally:
+            db.close()
     yield
 
 
@@ -32,12 +33,14 @@ settings = get_settings()
 app = FastAPI(title="TalentTrack", version="0.1.0", lifespan=lifespan)
 
 origins = [o.strip() for o in settings.cors_origins.split(",") if o.strip()]
+if not origins:
+    raise RuntimeError("TALENT_CORS_ORIGINS must list at least one origin")
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=origins or ["*"],
+    allow_origins=origins,
     allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
+    allow_headers=["Authorization", "Content-Type"],
 )
 
 app.include_router(auth_router.router)
