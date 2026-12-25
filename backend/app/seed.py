@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import os
 import secrets
 from datetime import datetime, timedelta
 
@@ -144,7 +143,7 @@ def seed_all(db: Session, demo_password: str | None = None) -> None:
     if db.query(User).filter(User.email == "recruiter@talent.local").first():
         return  # already seeded
 
-    demo_password = demo_password or os.environ.get("TALENT_DEMO_PASSWORD") or secrets.token_urlsafe(12)
+    demo_password = demo_password or settings.demo_password or secrets.token_urlsafe(12)
     pw_hash = hash_password(demo_password)
 
     users = [
