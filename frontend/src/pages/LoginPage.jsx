@@ -2,8 +2,8 @@ import { useState } from "react";
 import { api } from "../api/client";
 
 export default function LoginPage({ onLogin }) {
-  const [email, setEmail] = useState("recruiter@talent.local");
-  const [password, setPassword] = useState("password123");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -51,9 +51,6 @@ export default function LoginPage({ onLogin }) {
         <button className="btn" disabled={busy} type="submit">
           {busy ? "Signing in…" : "Sign in"}
         </button>
-        <p className="meta" style={{ marginTop: "1rem" }}>
-          Demo: recruiter@talent.local / password123
-        </p>
       </form>
     </div>
   );
