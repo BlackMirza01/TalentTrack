@@ -14,7 +14,8 @@ test:
 
 security:
 	bandit -q -r backend -c pyproject.toml -ll
-	pip-audit -r requirements.txt
+	# Pillow CVE-2026-137940: no fixed release yet; this app never calls ImageMath
+	pip-audit -r requirements.txt --ignore-vuln CVE-2026-137940
 
 frontend:
 	cd frontend && npm run build
