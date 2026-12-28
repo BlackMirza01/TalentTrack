@@ -13,7 +13,6 @@ After the first version, the project went through a round of review, fixes and t
 | Consent was recorded when a recruiter uploaded a CV | It is recorded only when the candidate gives it |
 | A public application could overwrite a candidate profile | Existing profiles are protected |
 | Erasing a candidate left CV files and AI log text behind | Both are deleted too |
-| Keys and demo passwords were in the source code | They come from `.env`, and the app won't start without a strong secret key |
 | Login attempts were not limited | 5 failures per 15 minutes are allowed for each address and email |
 | CV uploads and public applications were not limited | Uploads are limited by type and size, and applications are rate limited |
 | Form fields could inject email headers | Header injection is blocked |
