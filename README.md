@@ -4,31 +4,23 @@ Small ATS for Demo Talent srl — jobs, CV parse (mocked), hybrid ranking with e
 
 AI suggests ranks. Humans move stages. Nothing auto-rejects.
 
-## What was fixed and improved
+## Challenges and fixes
 
 After the first version, the project went through a round of review, fixes and testing. The commit history shows each step.
 
-**Privacy**
-
-- Consent is recorded only when a candidate gives it, not when a recruiter uploads a CV.
-- A public application can no longer overwrite an existing candidate profile.
-- Erasing a candidate also deletes their stored CV files and AI log text.
-
-**Security**
-
-- The app refuses to start without a strong secret key. Keys and demo passwords come from `.env` instead of the source code.
-- Login attempts are limited to 5 failures per 15 minutes for each address and email.
-- CV uploads are limited by type and size, and public applications are rate limited.
-- Email headers can no longer be injected through form fields.
-
-**Correctness**
-
-- Two people booking the same interview slot at once now get a clear "already booked" response instead of a server error.
-
-**Setup and packages**
-
-- The demo password in `.env` is now used, and `run.sh` works on Windows (Git Bash).
-- React Router and Vite were updated to clear known vulnerabilities. One Pillow advisory (CVE-2026-137940) has no fixed release yet; this app does not use the affected `ImageMath` feature.
+| Problem | Fix |
+|---|---|
+| Consent was recorded when a recruiter uploaded a CV | It is recorded only when the candidate gives it |
+| A public application could overwrite a candidate profile | Existing profiles are protected |
+| Erasing a candidate left CV files and AI log text behind | Both are deleted too |
+| Keys and demo passwords were in the source code | They come from `.env`, and the app won't start without a strong secret key |
+| Login attempts were not limited | 5 failures per 15 minutes are allowed for each address and email |
+| CV uploads and public applications were not limited | Uploads are limited by type and size, and applications are rate limited |
+| Form fields could inject email headers | Header injection is blocked |
+| Booking the same interview slot at once caused a server error | The response now says "already booked" |
+| The demo password in `.env` was ignored | It is now used |
+| `run.sh` did not work on Windows | It now works in Git Bash |
+| Some packages had known vulnerabilities | React Router and Vite were updated. One Pillow advisory (CVE-2026-137940) has no fixed release yet; the app does not use the affected `ImageMath` feature |
 
 **Testing**
 
